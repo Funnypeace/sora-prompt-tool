@@ -1,9 +1,7 @@
 // app/api/generate/route.ts
 import { NextResponse } from "next/server";
 import { SYSTEM_PROMPT } from "@/lib/systemPrompt";
-
 export const runtime = "edge"; // schneller & günstiger auf Vercel
-
 export async function POST(req: Request) {
   try {
     const { keywords, model } = await req.json();
@@ -14,7 +12,7 @@ export async function POST(req: Request) {
       );
     }
     const body = {
-      model: model || "llama-3.3-70b-versatile", // ggf. anpassen/konfigurierbar
+      model: model || "llama-3.2-90b-text-preview", // ggf. anpassen/konfigurierbar
       temperature: 0.7,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
