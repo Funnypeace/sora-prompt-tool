@@ -3,7 +3,7 @@
 import { useState } from "react";
 export default function Home() {
   const [keywords, setKeywords] = useState("");
-  const [model, setModel] = useState("llama-3.3-70b-versatile");
+  const [model] = useState("llama-3.2-90b-text-preview");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
   async function onGenerate(e: React.FormEvent) {
@@ -34,7 +34,7 @@ export default function Home() {
         Gib Stichwörter ein und lass dir einen detaillierten Prompt für Sora generieren, inklusive Audio‑Beschreibung.
       </p>
       <form onSubmit={onGenerate} style={{ marginBottom: 24 }}>
-        <label style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>
+        <label style={{ display: "block", fontWeight: 700, marginBottom: 8 }}>
           Keywords / Hauptidee
         </label>
         <input
@@ -50,23 +50,6 @@ export default function Home() {
             border: "1px solid #ccc"
           }}
         />
-        <label style={{ display: "block", marginTop: 16, marginBottom: 8, fontWeight: 600 }}>
-          LLM‑Modell
-        </label>
-        <select
-          value={model}
-          onChange={(e) => setModel(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "10px 12px",
-            fontSize: 16,
-            borderRadius: 6,
-            border: "1px solid #ccc"
-          }}
-        >
-          <option value="llama-3.3-70b-versatile">Llama 3.3 70B Versatile</option>
-          <option value="llama-3.1-70b-versatile">Llama 3.1 70B Versatile (veraltet)</option>
-        </select>
         <button
           type="submit"
           disabled={loading || !keywords.trim()}
