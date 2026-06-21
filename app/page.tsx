@@ -3,7 +3,7 @@
 import { useState } from "react";
 export default function Home() {
   const [keywords, setKeywords] = useState("");
-  const [model] = useState("llama-3.2-90b-text-preview");
+  const [model] = useState("llama-3.3-70b-versatile");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
   async function onGenerate(e: React.FormEvent) {

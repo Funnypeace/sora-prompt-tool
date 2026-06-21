@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       );
     }
     const body = {
-      model: model || "llama-3.2-90b-text-preview", // ggf. anpassen/konfigurierbar
+      model: model || "llama-3.3-70b-versatile",
       temperature: 0.7,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
